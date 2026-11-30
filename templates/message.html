@@ -1,0 +1,16 @@
+{#
+   File: templates/message.html
+   Project: Gym Tracker
+   Author: Zidane
+   What it does: a simple page with a title and a message,
+   e.g. "Workout not found".
+#}
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+  <h1 class="h3">{{ title }}</h1>
+  <p>{{ text }}</p>
+  <a href="index.php" class="btn btn-primary">Back to my workouts</a>
+{% endblock %}

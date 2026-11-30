@@ -1,0 +1,36 @@
+{#
+   File: templates/view.html
+   Project: Gym Tracker
+   Author: Zidane
+   What it does: shows ONE workout in detail (used by view.php).
+#}
+{% extends "base.html" %}
+
+{% block title %}{{ workout.exercise }}{% endblock %}
+
+{% block content %}
+  <a href="index.php" class="d-inline-block mb-3">&laquo; Back to my workouts</a>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h1 class="h3 card-title">{{ workout.exercise }}</h1>
+      <p class="text-muted mb-4">
+        {{ workout.workout_date|date("l j F Y") }} &middot; {{ workout.category }} &middot;
+        <span class="badge badge-{{ workout.difficulty|lower }}">{{ workout.difficulty }}</span>
+      </p>
+
+      <!-- The numbers, in 3 boxes -->
+      <div class="row text-center g-3 mb-4">
+        <div class="col-4"><div class="stat-box"><div class="stat-number">{{ workout.sets_count }}</div>sets</div></div>
+        <div class="col-4"><div class="stat-box"><div class="stat-number">{{ workout.reps }}</div>reps</div></div>
+        <div class="col-4"><div class="stat-box"><div class="stat-number">{{ workout.weight_kg }}</div>kg</div></div>
+      </div>
+
+      <h2 class="h6">Notes</h2>
+      <p>{{ workout.notes ?: "No notes." }}</p>
+
+      <a href="edit.php?id={{ workout.id }}" class="btn btn-primary">Edit</a>
+      <a href="delete.php?id={{ workout.id }}" class="btn btn-outline-danger">Delete</a>
+    </div>
+  </div>
+{% endblock %}
