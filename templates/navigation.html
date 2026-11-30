@@ -1,0 +1,37 @@
+{#
+   File: templates/navigation.html
+   Project: Gym Tracker
+   Author: Zidane
+   What it does: the menu bar. Included by base.html.
+   Shows different links when the user is logged in or not.
+#}
+<nav class="navbar navbar-expand-md navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.php">Gym Tracker</a>
+
+    <!-- Button that opens the menu on small screens -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+            aria-controls="mainMenu" aria-expanded="false" aria-label="Open menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainMenu">
+      {% if logged_in_user %}
+        <!-- Logged in: show the app links -->
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.php">My workouts</a></li>
+          <li class="nav-item"><a class="nav-link" href="add.php">Add workout</a></li>
+          <li class="nav-item"><a class="nav-link" href="search.php">Search</a></li>
+        </ul>
+        <span class="navbar-text me-3">Hi, {{ logged_in_user }}</span>
+        <a class="btn btn-outline-light btn-sm" href="logout.php">Log out</a>
+      {% else %}
+        <!-- Not logged in: only login and register -->
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="login.php">Log in</a></li>
+          <li class="nav-item"><a class="nav-link" href="register.php">Register</a></li>
+        </ul>
+      {% endif %}
+    </div>
+  </div>
+</nav>

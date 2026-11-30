@@ -1,0 +1,48 @@
+/* ============================================================
+   File: css/style.css
+   Project: Gym Tracker
+   Author: Zidane
+   What it does: a few extra styles on top of Bootstrap.
+   ============================================================ */
+
+/* Light grey page background */
+body {
+  background: #f4f6f9;
+}
+
+/* Login / register / delete cards: not too wide */
+.narrow-card {
+  max-width: 440px;
+}
+
+/* Difficulty badges: green, orange, red */
+.badge-easy   { background: #198754; }
+.badge-medium { background: #fd7e14; }
+.badge-hard   { background: #dc3545; }
+
+/* The 3 number boxes on the workout page */
+.stat-box {
+  background: #f1f3f5;
+  border-radius: 8px;
+  padding: 12px;
+  color: #6c757d;
+}
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+/* Autocomplete suggestions: float under the input box */
+.autocomplete-list {
+  position: absolute;
+  z-index: 1000;
+  left: calc(var(--bs-gutter-x) * 0.5);
+  right: calc(var(--bs-gutter-x) * 0.5);
+}
+
+/* Captcha picture */
+.captcha-img {
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
