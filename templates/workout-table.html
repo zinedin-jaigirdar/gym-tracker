@@ -1,0 +1,39 @@
+{#
+   File: templates/workout-table.html
+   Project: Gym Tracker
+   Author: Zidane
+   What it does: the table of workouts. Shared by the list page
+   AND the search page, so the code is written only once.
+   Gets "rows" from the page that includes it.
+#}
+<div class="table-responsive">
+  <table class="table table-striped table-hover align-middle">
+    <thead class="table-dark">
+      <tr>
+        <th>Date</th>
+        <th>Exercise</th>
+        <th>Category</th>
+        <th>Difficulty</th>
+        <th>Sets x Reps</th>
+        <th>Weight</th>
+        <th class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for w in rows %}
+        <tr>
+          <td>{{ w.workout_date|date("d M Y") }}</td>
+          <td><a href="view.php?id={{ w.id }}">{{ w.exercise }}</a></td>
+          <td>{{ w.category }}</td>
+          <td><span class="badge badge-{{ w.difficulty|lower }}">{{ w.difficulty }}</span></td>
+          <td>{{ w.sets_count }} x {{ w.reps }}</td>
+          <td>{{ w.weight_kg }} kg</td>
+          <td class="text-end text-nowrap">
+            <a href="edit.php?id={{ w.id }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+            <a href="delete.php?id={{ w.id }}" class="btn btn-sm btn-outline-danger">Delete</a>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

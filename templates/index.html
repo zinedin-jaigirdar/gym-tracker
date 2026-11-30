@@ -1,0 +1,25 @@
+{#
+   File: templates/index.html
+   Project: Gym Tracker
+   Author: Zidane
+   What it does: the list of workouts (used by index.php).
+   Gets "workouts" (the rows) and "num_rows" from PHP.
+#}
+{% extends "base.html" %}
+
+{% block title %}My workouts{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My workouts</h1>
+    <a href="add.php" class="btn btn-primary">+ Add workout</a>
+  </div>
+
+  <p class="text-muted">{{ num_rows }} workout(s) logged.</p>
+
+  {% if workouts is empty %}
+    <div class="alert alert-info">No workouts yet. Click "Add workout" to log your first one.</div>
+  {% else %}
+    {{ include("workout-table.html", {"rows": workouts}) }}
+  {% endif %}
+{% endblock %}
