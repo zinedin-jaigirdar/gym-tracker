@@ -1,0 +1,29 @@
+{#
+   File: templates/delete.html
+   Project: Gym Tracker
+   Author: Zidane
+   What it does: the "Are you sure?" page before deleting (used by delete.php).
+#}
+{% extends "base.html" %}
+
+{% block title %}Delete workout{% endblock %}
+
+{% block content %}
+  <div class="card border-danger shadow-sm narrow-card mx-auto">
+    <div class="card-body">
+      <h1 class="h4 text-danger">Delete this workout?</h1>
+      <p>
+        <strong>{{ workout.exercise }}</strong> on {{ workout.workout_date|date("d M Y") }}
+        ({{ workout.sets_count }} x {{ workout.reps }}, {{ workout.weight_kg }} kg).
+      </p>
+      <p class="text-muted">This cannot be undone.</p>
+
+      <!-- Deleting is a POST form with the CSRF token, never a plain link -->
+      <form action="delete.php?id={{ workout.id }}" method="post" class="d-inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn btn-danger">Yes, delete it</button>
+      </form>
+      <a href="view.php?id={{ workout.id }}" class="btn btn-secondary">No, go back</a>
+    </div>
+  </div>
+{% endblock %}
