@@ -1,0 +1,16 @@
+{#
+   File: templates/captcha-field.html
+   Project: Gym Tracker
+   Author: Zidane
+   What it does: the captcha image + answer box. Included by
+   login.html and register.html so it is written once.
+   The image comes from captcha.php. "New code" reloads it (js/app.js).
+#}
+<div class="mb-3">
+  <label for="captcha" class="form-label">Type the code in the picture</label>
+  <div class="d-flex align-items-center gap-2 mb-2">
+    <img src="captcha.php" alt="Captcha code" id="captchaImage" class="captcha-img" width="160" height="50">
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="newCaptcha">New code</button>
+  </div>
+  <input type="text" class="form-control" id="captcha" name="captcha" maxlength="5" required autocomplete="off">
+</div>
