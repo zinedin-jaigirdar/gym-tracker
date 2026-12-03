@@ -33,7 +33,8 @@ $params = [$_SESSION["user_id"]];
 if ($filters["exercise"] !== "") {
     $sql .= " AND exercise LIKE ?";
     $types .= "s";
-    $params[] = "%" . mb_substr($filters["exercise"], 0, 100) . "%";
+    // addcslashes makes % and _ normal letters, not SQL wildcards
+    $params[] = "%" . addcslashes(mb_substr($filters["exercise"], 0, 100), "%_\\") . "%";
 }
 
 // Category: only if it is one of the allowed values (whitelist)

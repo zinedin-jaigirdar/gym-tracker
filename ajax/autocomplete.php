@@ -31,7 +31,9 @@ if ($term === "" || mb_strlen($term) > 50) {
 // Prepared statement = safe from SQL injection (Workshop 05 put $_GET straight in the SQL, which is unsafe).
 $sql = "SELECT DISTINCT exercise FROM workouts WHERE exercise LIKE ? ORDER BY exercise LIMIT 8";
 $stmt = $mysqli->prepare($sql);
-$like = $term . "%";
+// addcslashes puts a \ before % and _ so they are searched as normal letters,
+// not as SQL wildcards (typing "%" should not match every exercise)
+$like = addcslashes($term, "%_\\") . "%";
 $stmt->bind_param("s", $like);
 $stmt->execute();
 $rows = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
