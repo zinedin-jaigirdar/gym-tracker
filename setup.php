@@ -18,6 +18,10 @@ header("X-Frame-Options: DENY");
 header("X-Content-Type-Options: nosniff");
 // Only send the page address to our own site
 header("Referrer-Policy: same-origin");
+// HSTS: on HTTPS (like mi-linux), tell the browser to always use HTTPS for a year
+if (!empty($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] !== "off") {
+    header("Strict-Transport-Security: max-age=31536000");
+}
 // Do not tell visitors which PHP version we run (attackers look for old versions)
 header_remove("X-Powered-By");
 // Do not let the browser cache our pages, so private workout data
