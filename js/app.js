@@ -7,7 +7,8 @@
      2. Ajax username check on the register page
      3. "New code" button for the captcha
    Like Workshop 05, we use fetch() to call a PHP script and get JSON back.
-   We use textContent (not innerHTML) to show data, so no HTML/scripts
+   We never insert HTML strings: data is shown with textContent and lists are
+   cleared with replaceChildren(), so no HTML/scripts
    from the database can run in the page (stops XSS).
    ============================================================ */
 
@@ -30,7 +31,7 @@ document.querySelectorAll("[data-autocomplete]").forEach(function (input) {
 
     // Wait until 2 or more letters are typed (like Workshop 05 "going further")
     if (keywords.length < 2) {
-      list.innerHTML = "";
+      list.replaceChildren();
       return;
     }
 
@@ -43,7 +44,7 @@ document.querySelectorAll("[data-autocomplete]").forEach(function (input) {
         .then(response => response.json())
         .then(names => {
           // Clear old suggestions
-          list.innerHTML = "";
+          list.replaceChildren();
 
           // Add one clickable item per suggestion
           names.forEach(function (name) {
@@ -55,23 +56,23 @@ document.querySelectorAll("[data-autocomplete]").forEach(function (input) {
             // Clicking a suggestion fills in the box
             item.addEventListener("click", function () {
               input.value = name;
-              list.innerHTML = "";
+              list.replaceChildren();
             });
             list.appendChild(item);
           });
         })
-        .catch(() => { list.innerHTML = ""; });
+        .catch(() => { list.replaceChildren(); });
     }, 250);
   });
 
   // Hide the list when the user presses Escape
   input.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") list.innerHTML = "";
+    if (e.key === "Escape") list.replaceChildren();
   });
 
   // Hide the list when the user clicks somewhere else
   document.addEventListener("click", function (e) {
-    if (e.target !== input && !list.contains(e.target)) list.innerHTML = "";
+    if (e.target !== input && !list.contains(e.target)) list.replaceChildren();
   });
 });
 
