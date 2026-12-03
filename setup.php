@@ -18,6 +18,11 @@ header("X-Frame-Options: DENY");
 header("X-Content-Type-Options: nosniff");
 // Only send the page address to our own site
 header("Referrer-Policy: same-origin");
+// Do not tell visitors which PHP version we run (attackers look for old versions)
+header_remove("X-Powered-By");
+// Do not let the browser cache our pages, so private workout data
+// cannot be seen with the Back button after logging out
+header("Cache-Control: no-store, no-cache, must-revalidate");
 // Content Security Policy: only load scripts/styles from our site and the Bootstrap CDN.
 // This blocks injected <script> tags (extra XSS protection).
 header("Content-Security-Policy: default-src 'self'; "
